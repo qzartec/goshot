@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=goshot
+GenericName=Screenshot Editor and Screen Recorder
+Comment=Wayland screenshot annotation editor, OCR, and screen recorder
+Exec=goshot
+Icon=goshot
+Terminal=false
+Categories=Graphics;Utility;
+Keywords=screenshot;screen;capture;record;ocr;wayland;annotate;
+StartupNotify=false

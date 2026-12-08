@@ -1,0 +1,30 @@
+# Locally built native dependencies (reproducible via scripts/build-tesseract.sh).
+/tesseract/src/
+/tesseract/leptonica-src/
+/tesseract/build/
+/tesseract/install/
+/tesseract/tessdata/
+/lib/
+
+# Compiled binaries and local build artifacts.
+/goshot
+/dist/
+/smoke*
+/helpers/__pycache__/
+
+# Local-only knowledge base, AI instructions, and audit reports.
+/ObsidianAI/
+/AGENTS.md
+/AUDIT.md
+
+# Local-only tests, test fixtures, and test helper scripts.
+/*_test.go
+/helpers/test_*.py
+/testdata/
+/scripts/gen-ocr-fixtures.sh
+/scripts/goshot-live-portal-choose.py
+
+# Non-runtime icon sources and concept drafts.
+/assets/icons/masters/
+/assets/icons/circular/
+/assets/icons/icon-buttons-concept.png

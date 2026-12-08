@@ -1,0 +1,58 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in goshot
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please provide enough detail to reproduce the issue. Do not include sensitive information in logs or screenshots.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear and concise summary of what went wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact commands or UI actions to reproduce the problem.
+      placeholder: |
+        1. Run `goshot`
+        2. Select a region on the secondary monitor
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+      description: What you expected to happen and what actually happened.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: goshot Version
+      description: Output of `goshot version`
+      placeholder: "goshot 1.2.216"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS & Wayland Compositor
+      description: Distribution, desktop environment, display scaling, and multi-monitor setup.
+      placeholder: "Fedora 44, GNOME Wayland, 2 monitors (1.25x + 1.0x)"
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Diagnostics (`goshot doctor` / `goshot monitors`)
+      description: Paste relevant output from `goshot doctor` and `goshot monitors`.
+      render: shell
+    validations:
+      required: false

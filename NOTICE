@@ -1,0 +1,24 @@
+goshot
+Copyright 2026 Andrey Filatov (Qzartec)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes or links with third-party software components under
+permissive open-source licenses. See THIRD_PARTY_LICENSES.md for the full list
+of components, copyright notices, and license texts, including:
+
+- Go Standard Library and golang.org/x/* packages (BSD-3-Clause + Go PATENTS)
+- Go Regular font from golang.org/x/image/font/gofont/goregular
+  Copyright (c) 2016 Bigelow & Holmes Inc. (BSD-3-Clause)
+- github.com/godbus/dbus/v5 (BSD-2-Clause)
+- github.com/rajveermalviya/go-wayland/wayland (BSD-2-Clause; Wayland protocol
+  definitions under MIT)
+- github.com/makiuchi-d/gozxing (MIT), ported from ZXing
+  Copyright 2007-2018 ZXing authors (Apache-2.0)
+- Tesseract OCR 5.5.4 (Apache-2.0) — dynamically linked / bundled in lib/
+- Leptonica 1.87.0 (BSD-2-Clause) — dynamically linked / bundled in lib/
+- Optional OCR language models downloaded on user request from
+  tesseract-ocr/tessdata_fast (Apache-2.0)
+
+Synthetic OCR test fixtures under testdata/ocr/ are dedicated to the public
+domain under CC0-1.0 (see testdata/ocr/README.md).

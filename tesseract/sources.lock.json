@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "description": "Pinned native dependencies for goshot OCR. Rebuild with scripts/build-tesseract.sh; update only with --update --write-lock.",
+  "tesseract": {
+    "url": "https://github.com/tesseract-ocr/tesseract.git",
+    "tag": "5.5.4",
+    "commit": "7e548e6eff172f38f97664afe7f7ce40db36c8d6",
+    "commit_date": "2026-10-28T12:14:49+01:00",
+    "version": "5.5.4",
+    "cmake_flags": [
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_SHARED_LIBS=ON",
+      "-DBUILD_TRAINING_TOOLS=OFF",
+      "-DBUILD_TESTS=OFF",
+      "-DINSTALL_CONFIGS=OFF",
+      "-DGRAPHICS_DISABLED=ON",
+      "-DDISABLED_LEGACY_ENGINE=ON",
+      "-DENABLE_LTO=OFF",
+      "-DENABLE_NATIVE=OFF",
+      "-DDISABLE_TIFF=ON",
+      "-DDISABLE_ARCHIVE=ON",
+      "-DDISABLE_CURL=ON",
+      "-DCMAKE_INSTALL_LIBDIR=lib",
+      "-DCMAKE_INSTALL_RPATH=$ORIGIN;$ORIGIN/../lib"
+    ]
+  },
+  "leptonica": {
+    "url": "https://github.com/DanBloomberg/leptonica.git",
+    "tag": "1.87.0",
+    "commit": "13275a278eb55b5746e33f95fbf5a2c8f604b3ab",
+    "commit_date": "2025-12-24T15:07:35-08:00",
+    "version": "1.87.0",
+    "cmake_flags": [
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_SHARED_LIBS=ON",
+      "-DBUILD_PROG=OFF",
+      "-DSW_BUILD=OFF",
+      "-DENABLE_ZLIB=ON",
+      "-DENABLE_PNG=OFF",
+      "-DENABLE_GIF=OFF",
+      "-DENABLE_JPEG=OFF",
+      "-DENABLE_TIFF=OFF",
+      "-DENABLE_WEBP=OFF",
+      "-DENABLE_OPENJPEG=OFF",
+      "-DCMAKE_INSTALL_LIBDIR=lib",
+      "-DCMAKE_INSTALL_RPATH=$ORIGIN;$ORIGIN/../lib"
+    ],
+    "note": "System Leptonica runtime exists but has no headers/pkg-config, so it is built locally without image codecs; Tesseract is fed raw RGBA pixels and needs no file codecs."
+  },
+  "install": {
+    "prefix": "tesseract/install",
+    "libdir": "lib",
+    "rpth": "$ORIGIN"
+  },
+  "artifacts": {
+    "install/bin/tesseract": {
+      "sha256": "822ec3685e81d3a7e4eb199c3dc2de6a92a16b1fbe47f8db1509b12168b4b108",
+      "size": 59640
+    },
+    "install/lib/pkgconfig/tesseract.pc": {
+      "sha256": "b8d26bd62549ac3be96b28d9fc377ea869329e5e018c1e385f25cf202e361841",
+      "size": 466
+    },
+    "install/lib/pkgconfig/lept.pc": {
+      "sha256": "ffb493489df4b3ceabe61c072c146924c6f1a870f85fe26c69efff1a6844c971",
+      "size": 375
+    },
+    "install/lib/libtesseract.so.5.5.4": {
+      "sha256": "db8224abf42f10345abfd8347d3fdf8ae28858a48a3f8fd555f26173106aee78",
+      "size": 3552048
+    },
+    "install/lib/libleptonica.so.6.0.0": {
+      "sha256": "cf6aab7888901ba91ee7b9a5f024e7ee9ec49b8f4fd784c11e3d4b9f97a98432",
+      "size": 3025752
+    }
+  },
+  "build": {
+    "jobs": 8,
+    "cmake": "cmake version 4.3.0",
+    "compiler": "gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)",
+    "completed_at": "2026-11-03T19:44:00+03:00"
+  }
+}
