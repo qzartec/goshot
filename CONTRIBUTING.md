@@ -4,6 +4,8 @@ Thank you for your interest in contributing to `goshot`!
 
 ## Development Setup
 
+Prerequisites on Fedora: Go 1.26+, `gcc`, `gcc-c++`, `cmake`, `make`, `git`, `pkgconf-pkg-config`, and `zlib-devel`.
+
 1. Clone the repository and build the pinned local Tesseract/Leptonica libraries (no system Tesseract headers required):
 
    ```bash

@@ -3,9 +3,9 @@
 %global __requires_exclude ^(libtesseract\.so.*|libleptonica\.so.*)$
 
 Name:           goshot
-Version:        %{?goshot_version}%{!?goshot_version:1.2.215}
+Version:        %{?goshot_version}%{!?goshot_version:1.2.217}
 Release:        1%{?dist}
-Summary:        Wayland screenshot annotation editor, local OCR, and screen recorder
+Summary:        Wayland-native screenshot editor, offline OCR, Pin window, and MP4 recorder
 License:        Apache-2.0
 URL:            https://github.com/qzartec/goshot
 Source0:        %{name}-%{version}-linux-%{_arch}-fedora.tar.gz
@@ -19,13 +19,16 @@ Requires:       pipewire-gstreamer
 Requires:       fontconfig
 Requires:       pulseaudio-utils
 Requires:       libxkbcommon
+Recommends:     gstreamer1-plugins-good
+Recommends:     gstreamer1-plugins-bad-free
 
 %description
-goshot is a native Wayland screenshot editor, screen recorder, and local OCR
-tool for Linux desktops. It captures monitors and windows through the XDG
-Desktop Portal, provides an interactive full-screen annotation overlay,
-floating pin windows, QR/barcode decoding, local Tesseract OCR, and
-PipeWire/GStreamer MP4 screen recording.
+goshot is a Wayland-native screenshot annotation editor, floating Pin window,
+offline Tesseract OCR reader, QR/barcode decoder, and PipeWire MP4 screen
+recorder for Linux desktops. It captures monitors and windows via the XDG
+Desktop Portal without X11, wlr-screencopy, or shell extensions, bundles
+pinned Tesseract and Leptonica shared libraries for 100% local OCR, and records
+H.264/AAC MP4 video via PipeWire and GStreamer.
 
 %prep
 %autosetup -n %{name}-%{version}
@@ -59,5 +62,8 @@ install -m 0644 goshot.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/go
 %{_datadir}/icons/hicolor/128x128/apps/goshot.png
 
 %changelog
+* Tue Dec 08 2026 Andrey Filatov <qzartec@users.noreply.github.com> - 1.2.217-1
+- Add GStreamer codec Recommends and expand package metadata and documentation
+
 * Tue Dec 08 2026 Andrey Filatov <qzartec@users.noreply.github.com> - 1.2.215-1
 - Initial Fedora RPM package with bundled Tesseract and Leptonica shared libraries

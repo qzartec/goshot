@@ -54,7 +54,7 @@ The following filenames are loaded by `icons.go` for the editor toolbar and Pin 
 | `pin.png` | Pin to floating window |
 | `plus.png` | Increase tool size |
 | `minus.png` | Decrease tool size |
-| `picker.png` | Eyedropper color picker |
+| `picker.png` | Eyedropper color picker *(optional override; uses built-in vector glyph by default)* |
 | `rotate-left.png` | Rotate Pin left (90° CCW) |
 | `rotate-right.png` | Rotate Pin right (90° CW) |
 | `opacity-minus.png` | Decrease Pin opacity |
@@ -64,4 +64,7 @@ The following filenames are loaded by `icons.go` for the editor toolbar and Pin 
 | `ocr.png` | Copy recognized OCR text / OCR settings |
 | `settings.png` | Settings |
 
-In addition, `launcher.png` is used as the desktop application icon for Fedora packaging (`goshot.desktop`).
+Additional bundled PNGs in this directory:
+
+- `launcher.png` — Desktop application icon installed by Fedora packaging (`goshot.desktop`).
+- `accept.png`, `record-start.png`, `record-pause.png`, `record-stop.png` — Matching circular assets reserved for confirm and recording control themes.

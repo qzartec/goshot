@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+
+## [1.2.217] - 2026-12-08
+
+### Added
+
+- **Visual Showcase & Repository Cover Media (`docs/images/`):**
+  - Added a custom `goshot` hero banner (`docs/images/hero-banner.png`) and GitHub Social Preview (`docs/images/social-preview.png`) aligned with the launcher emblem and Wayland dark UI aesthetic.
+  - Added authentic UI screenshots rendered directly by `goshot` covering the fullscreen annotation editor (`docs/images/editor-overview.png`), offline OCR preview (`docs/images/ocr-preview.png`), 123-language OCR settings manager (`docs/images/ocr-settings.png`), text tool settings popover (`docs/images/tool-settings.png`), 9x9 magnifying eyedropper color picker (`docs/images/color-picker.png`), 84-swatch HEX/RGB/CMYK color palette editor (`docs/images/color-palette.png`), floating Pin window with 5-item history dock (`docs/images/pin-window.png`), and multi-monitor thumbnail picker (`docs/images/monitor-picker.png`).
+- **GitHub Issue Chooser Configuration (`.github/ISSUE_TEMPLATE/config.yml`):**
+  - Configured structured issue templates with direct links to private GitHub Security Advisories and Fedora release downloads.
+
+### Changed
+
+- **Documentation, Onboarding & Search Optimization (`README.md`, `CONTRIBUTING.md`, `assets/icons/README.md`):**
+  - Overhauled `README.md` with the hero banner, status badges, quick navigation, scannable capability matrix, embedded authentic UI screenshots, 60-second quick start (including GNOME `Print` shortcut instructions), Mermaid architecture diagram, complete CLI and keyboard shortcut tables, `settings.json` and environment variable reference, security/privacy overview, and structured FAQ for user clarity and search/generative discoverability.
+  - Updated build prerequisites to Go 1.26+ (matching `go.mod`) and synchronized `assets/icons/README.md` with all bundled PNG assets and optional overrides.
+- **Fedora Packaging Metadata (`packaging/fedora/goshot.spec`, `packaging/fedora/goshot.desktop`):**
+  - Added `Recommends` for `gstreamer1-plugins-good` and `gstreamer1-plugins-bad-free`, expanded desktop search keywords, and synchronized default RPM spec metadata.
+
 ## [1.2.216] - 2026-12-08
 
 ### Added

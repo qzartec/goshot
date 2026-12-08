@@ -37,7 +37,7 @@ body:
     attributes:
       label: goshot Version
       description: Output of `goshot version`
-      placeholder: "goshot 1.2.216"
+      placeholder: "goshot 1.2.217"
     validations:
       required: true
   - type: input
