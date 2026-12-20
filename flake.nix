@@ -14,7 +14,7 @@
 
       src = pkgs.fetchurl {
         url = "https://github.com/qzartec/goshot/releases/download/v${version}/goshot-${version}-x86_64.AppImage";
-        sha256 = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+        sha256 = "sha256-Pfm46Dt6REXSd07fxwWey/FHjID7y0Iy+APRSQ1c4pY=";
       };
 
       runtimeBins = with pkgs; [

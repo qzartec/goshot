@@ -35,13 +35,13 @@ source=("${_appimage}::https://github.com/qzartec/goshot/releases/download/v${pk
         "https://raw.githubusercontent.com/qzartec/goshot/v${pkgver}/NOTICE"
         "https://raw.githubusercontent.com/qzartec/goshot/v${pkgver}/THIRD_PARTY_LICENSES.md")
 noextract=("${_appimage}")
-sha256sums=('SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP'
-            'SKIP')
+sha256sums=('3df9b8e83b7a4445d2774edfc7059ecbf1478c80fbcb4232f803d1490d5ce296'
+            '9c3484919cc4e022537790cbe5dd74a9a30e5c2a8b054b69c5414229ef6ca34e'
+            'ce59186498c00fad45a3f8e113ac9266f41e892c828b8d9a32a233d01a2ea8f1'
+            '8ccbad5ce9c26b487c81bcbfc6ea9cd33c43a34b55010e908a3f4a43ccd06a1a'
+            'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
+            'fd88368aff720acc79c170fb1efff2dbbef24baea7fece08b73570c6ff87c667'
+            '5076847f921d2ee8a54e961cbae5e051e571fa4c5c0d42265a38808cac985287')
 
 package() {
   install -Dm0755 "${srcdir}/${_appimage}" "${pkgdir}/usr/bin/goshot"
