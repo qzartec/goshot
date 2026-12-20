@@ -62,7 +62,6 @@ jobs:
           cp assets/icons/launcher.png "$appdir/goshot.png"
           cp packaging/fedora/goshot.desktop "$appdir/usr/share/applications/io.github.qzartec.Goshot.desktop"
           cp packaging/fedora/goshot.desktop "$appdir/io.github.qzartec.Goshot.desktop"
-          cp packaging/linux/io.github.qzartec.Goshot.metainfo.xml "$appdir/usr/share/metainfo/io.github.qzartec.Goshot.metainfo.xml"
           cp packaging/linux/io.github.qzartec.Goshot.metainfo.xml "$appdir/usr/share/metainfo/io.github.qzartec.Goshot.appdata.xml"
 
           cat > "$appdir/AppRun" <<'EOF'

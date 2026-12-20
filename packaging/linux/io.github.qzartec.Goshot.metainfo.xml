@@ -5,9 +5,7 @@
   <project_license>Apache-2.0</project_license>
   <name>goshot</name>
   <summary>Wayland-native screenshot editor, offline OCR, Pin window, and MP4 recorder</summary>
-  <developer id="io.github.qzartec">
-    <name>Andrey Filatov</name>
-  </developer>
+  <developer_name>Andrey Filatov</developer_name>
   <description>
     <p>
       goshot is an open-source, Wayland-native screenshot annotation editor, floating Pin window,
@@ -26,7 +24,6 @@
   <launchable type="desktop-id">io.github.qzartec.Goshot.desktop</launchable>
   <url type="homepage">https://github.com/qzartec/goshot</url>
   <url type="bugtracker">https://github.com/qzartec/goshot/issues</url>
-  <url type="vcs-browser">https://github.com/qzartec/goshot</url>
   <screenshots>
     <screenshot type="default">
       <caption>Fullscreen Wayland annotation editor with toolbar and color palette</caption>
