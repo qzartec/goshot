@@ -60,6 +60,7 @@ for req in \
   "$ROOT/CHANGELOG.md" \
   "$ROOT/packaging/fedora/goshot.desktop" \
   "$ROOT/packaging/fedora/goshot.spec" \
+  "$ROOT/packaging/linux/io.github.qzartec.Goshot.metainfo.xml" \
   "$ROOT/assets/icons/launcher.png"; do
   if [[ ! -f "$req" ]]; then
     echo "error: required file is missing: $req" >&2
@@ -90,6 +91,7 @@ cp -a "$ROOT/THIRD_PARTY_LICENSES.md" "$STAGE_DIR/THIRD_PARTY_LICENSES.md"
 cp -a "$ROOT/README.md" "$STAGE_DIR/README.md"
 cp -a "$ROOT/CHANGELOG.md" "$STAGE_DIR/CHANGELOG.md"
 cp -a "$ROOT/packaging/fedora/goshot.desktop" "$STAGE_DIR/goshot.desktop"
+cp -a "$ROOT/packaging/linux/io.github.qzartec.Goshot.metainfo.xml" "$STAGE_DIR/io.github.qzartec.Goshot.metainfo.xml"
 cp -a "$ROOT/assets/icons/launcher.png" "$STAGE_DIR/goshot.png"
 
 TARBALL_NAME="goshot-${APP_VERSION}-linux-${ARCH}-fedora.tar.gz"

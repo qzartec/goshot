@@ -3,19 +3,20 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/qzartec/goshot/actions/workflows/ci.yml"><img src="https://github.com/qzartec/goshot/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/qzartec/goshot/releases"><img src="https://img.shields.io/github/v/release/qzartec/goshot?style=flat-square&amp;color=ff8c00&amp;label=release" alt="Latest Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-38bdf8?style=flat-square" alt="Apache License 2.0"></a>
   <img src="https://img.shields.io/badge/Go-1.26%2B-00add8?style=flat-square&amp;logo=go&amp;logoColor=white" alt="Go 1.26+">
   <img src="https://img.shields.io/badge/Wayland-XDG%20Desktop%20Portal-22c55e?style=flat-square" alt="Wayland Native via XDG Desktop Portal">
   <img src="https://img.shields.io/badge/OCR-100%25%20Offline%20(123%20languages)-a855f7?style=flat-square" alt="100% Offline Tesseract OCR in 123 languages">
-  <img src="https://img.shields.io/badge/Fedora-RPM%20%26%20Portable%20Tarball-51a2da?style=flat-square&amp;logo=fedora&amp;logoColor=white" alt="Fedora Linux RPM and Portable Tarball">
+  <img src="https://img.shields.io/badge/Linux%20x86__64-RPM%20%C2%B7%20DEB%20%C2%B7%20AppImage%20%C2%B7%20Homebrew%20%C2%B7%20Nix-51a2da?style=flat-square&amp;logo=linux&amp;logoColor=white" alt="Linux x86_64 RPM, DEB, AppImage, Homebrew, Nix">
 </p>
 
 <p align="center">
   <a href="#why-goshot">Why goshot</a> •
   <a href="#screenshots">Screenshots</a> •
   <a href="#quick-start">Quick Start</a> •
-  <a href="#installation-on-fedora">Installation</a> •
+  <a href="#installation">Installation</a> •
   <a href="#cli-reference">CLI Reference</a> •
   <a href="#keyboard--mouse-shortcuts">Shortcuts</a> •
   <a href="#architecture">Architecture</a> •
@@ -139,47 +140,72 @@ Keep reference snippets floating on screen with 5-slot persistent history, or pi
 
 ---
 
-## Installation on Fedora
+## Installation
 
-### 1. Install Runtime Dependencies
+### Pre-built Releases & Package Managers
 
-Install the system packages used for Wayland clipboard integration, dialogs, system fonts, native XKB keyboard layouts, and PipeWire/GStreamer MP4 recording:
+Download verified release artifacts from [GitHub Releases](https://github.com/qzartec/goshot/releases) and verify integrity with `sha256sum -c SHA256SUMS`:
+
+- **Fedora Linux x86_64 (Direct RPM — recommended):**
+  ```bash
+  sudo dnf install -y https://github.com/qzartec/goshot/releases/download/v1.3.0/goshot-1.3.0-1.fc45.x86_64.rpm
+  ```
+  Installs `/usr/bin/goshot`, bundled `libtesseract`/`libleptonica` shared libraries under `/usr/libexec/goshot/lib/`, the FreeDesktop launcher (`goshot.desktop`), AppStream metainfo, and the application icon. A source-build spec for Fedora COPR is also included at [`packaging/fedora/copr/goshot.spec`](packaging/fedora/copr/goshot.spec).
+
+- **Debian / Ubuntu / Linux Mint x86_64 (`.deb` package):**
+  ```bash
+  curl -LO https://github.com/qzartec/goshot/releases/download/v1.3.0/goshot_1.3.0_amd64.deb
+  sudo apt install ./goshot_1.3.0_amd64.deb
+  ```
+
+- **Linux x86_64 (Universal AppImage — Ubuntu, Debian, Mint, Arch, Fedora):**
+  ```bash
+  curl -LO https://github.com/qzartec/goshot/releases/download/v1.3.0/goshot-1.3.0-x86_64.AppImage
+  chmod +x goshot-1.3.0-x86_64.AppImage
+  ./goshot-1.3.0-x86_64.AppImage
+  ```
+
+- **Linux x86_64 (Homebrew):**
+  ```bash
+  brew tap qzartec/tap && brew install goshot
+  ```
+
+- **Nix / NixOS (Flake):**
+  ```bash
+  nix run github:qzartec/goshot
+  ```
+
+- **Arch Linux (`AUR` PKGBUILD ready):**
+  A `goshot-bin` recipe is provided in [`packaging/aur/PKGBUILD`](packaging/aur/PKGBUILD) and installs from the official release AppImage.
+
+- **Portable Tarball (No Root Required):**
+  ```bash
+  tar -xzf goshot-1.3.0-linux-x86_64-fedora.tar.gz
+  cd goshot-1.3.0
+  ./goshot doctor
+  ./goshot
+  ```
+  > **Zero `LD_LIBRARY_PATH` setup:** The `goshot` executable is linked with `$ORIGIN/lib` RUNPATH so it automatically loads its pinned `libtesseract` and `libleptonica` shared libraries directly from `./lib/`.
+
+### Runtime Dependencies
+
+For portable tarballs or AppImages on minimal desktops, make sure the system provides Wayland clipboard integration, dialogs, system fonts, native XKB keyboard layouts, and PipeWire/GStreamer MP4 recording:
 
 ```bash
+# Fedora
 sudo dnf install \
   wl-clipboard zenity python3-gobject gtk3 \
   gstreamer1 pipewire-gstreamer gstreamer1-plugins-good gstreamer1-plugins-bad-free \
   fontconfig pulseaudio-utils libxkbcommon
+
+# Debian / Ubuntu
+sudo apt install \
+  wl-clipboard zenity python3-gi gir1.2-gtk-3.0 \
+  gstreamer1.0-tools gstreamer1.0-pipewire gstreamer1.0-plugins-good gstreamer1.0-plugins-bad \
+  fontconfig pulseaudio-utils libxkbcommon0
 ```
 
-### 2. Install from GitHub Releases (Recommended)
-
-Download the latest release assets from [GitHub Releases](https://github.com/qzartec/goshot/releases) and verify integrity before installing:
-
-```bash
-sha256sum -c SHA256SUMS
-```
-
-#### Option A: Fedora RPM Package
-
-```bash
-sudo dnf install ./goshot-<VERSION>-1.*.x86_64.rpm
-```
-
-This installs `/usr/bin/goshot`, bundled `libtesseract`/`libleptonica` shared libraries under `/usr/libexec/goshot/lib/`, the FreeDesktop launcher (`goshot.desktop`), and the application icon.
-
-#### Option B: Portable Tarball (No Root Required)
-
-```bash
-tar -xzf goshot-<VERSION>-linux-x86_64-fedora.tar.gz
-cd goshot-<VERSION>
-./goshot doctor
-./goshot
-```
-
-> **Zero `LD_LIBRARY_PATH` setup:** The `goshot` executable is linked with `$ORIGIN/lib` RUNPATH so it automatically loads its pinned `libtesseract` and `libleptonica` shared libraries directly from `./lib/`.
-
-### 3. Build from Source
+### Build from Source
 
 **Prerequisites on Fedora:** Go 1.26+, `gcc`, `gcc-c++`, `cmake`, `make`, `git`, `pkgconf-pkg-config`, and `zlib-devel`.
 

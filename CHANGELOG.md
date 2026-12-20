@@ -8,6 +8,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## [1.3.0] - 2026-12-20
+
+### Added
+
+- **Multi-Channel Linux Distribution & Packaging:**
+  - Added AppStream metadata (`packaging/linux/io.github.qzartec.Goshot.metainfo.xml`) with description, capabilities, screenshots, license, and release history for software centers and AppImageHub indexing.
+  - Added GitHub Actions workflows for continuous integration (`.github/workflows/ci.yml`), Debian/Ubuntu `amd64` `.deb` package builds (`.github/workflows/deb.yml`), and universal `x86_64` AppImage builds (`.github/workflows/appimage.yml`) with cached pinned Tesseract/Leptonica compilation.
+  - Added Nix Flake support (`flake.nix`) enabling `nix run github:qzartec/goshot` on `x86_64-linux`.
+  - Added Fedora COPR source-build RPM spec (`packaging/fedora/copr/goshot.spec`) and Arch Linux AUR recipe (`packaging/aur/PKGBUILD` for `goshot-bin`).
+
+### Changed
+
+- **Fedora Packaging (`scripts/package-fedora.sh`, `packaging/fedora/goshot.spec`):**
+  - Bundled and installed `io.github.qzartec.Goshot.metainfo.xml` under `%{_metainfodir}` and updated the default RPM spec version to `1.3.0`.
+- **Documentation (`README.md`):**
+  - Expanded the installation section to cover Fedora RPM, Debian/Ubuntu `.deb`, universal Linux AppImage, Homebrew tap (`qzartec/tap`), Nix Flake, Arch AUR recipe, portable tarball, and source builds.
+  - Added the CI workflow badge and updated the multi-format Linux platform badge.
+
 ## [1.2.217] - 2026-12-08
 
 ### Added

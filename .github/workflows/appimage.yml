@@ -1,0 +1,98 @@
+name: Build Linux AppImage
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Optional GitHub release tag to attach the AppImage to (e.g. v1.3.0)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  appimage:
+    name: Build Universal Linux AppImage (x86_64)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            git cmake make pkg-config gcc g++ zlib1g-dev python3 \
+            file fuse libfuse2 desktop-file-utils appstream curl
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Cache native Tesseract and Leptonica build
+        id: cache-tesseract
+        uses: actions/cache@v4
+        with:
+          path: tesseract/install
+          key: tesseract-${{ runner.os }}-${{ hashFiles('tesseract/sources.lock.json') }}
+
+      - name: Build pinned Tesseract and Leptonica
+        if: steps.cache-tesseract.outputs.cache-hit != 'true'
+        run: bash scripts/build-tesseract.sh --jobs="$(nproc)"
+
+      - name: Build goshot
+        run: bash scripts/build-goshot.sh
+
+      - name: Assemble AppDir and build AppImage
+        run: |
+          set -euo pipefail
+          version="$(tr -d '[:space:]' < VERSION)"
+          appdir="$PWD/dist/AppDir"
+          rm -rf "$appdir" dist/*.AppImage dist/*.AppImage.sha256
+          mkdir -p "$appdir/usr/libexec/goshot/lib" \
+                   "$appdir/usr/share/applications" \
+                   "$appdir/usr/share/icons/hicolor/128x128/apps" \
+                   "$appdir/usr/share/metainfo" \
+                   "$appdir/usr/share/licenses/goshot"
+
+          install -m 0755 goshot "$appdir/usr/libexec/goshot/goshot"
+          cp -a lib/libtesseract.so* lib/libleptonica.so* "$appdir/usr/libexec/goshot/lib/"
+          cp LICENSE NOTICE THIRD_PARTY_LICENSES.md "$appdir/usr/share/licenses/goshot/"
+          cp assets/icons/launcher.png "$appdir/usr/share/icons/hicolor/128x128/apps/goshot.png"
+          cp assets/icons/launcher.png "$appdir/goshot.png"
+          cp packaging/fedora/goshot.desktop "$appdir/usr/share/applications/io.github.qzartec.Goshot.desktop"
+          cp packaging/fedora/goshot.desktop "$appdir/io.github.qzartec.Goshot.desktop"
+          cp packaging/linux/io.github.qzartec.Goshot.metainfo.xml "$appdir/usr/share/metainfo/io.github.qzartec.Goshot.metainfo.xml"
+
+          cat > "$appdir/AppRun" <<'EOF'
+          #!/bin/sh
+          HERE="$(dirname "$(readlink -f "$0")")"
+          exec "$HERE/usr/libexec/goshot/goshot" "$@"
+          EOF
+          chmod 0755 "$appdir/AppRun"
+
+          curl -fsSL -o /tmp/appimagetool \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x /tmp/appimagetool
+
+          out="dist/goshot-${version}-x86_64.AppImage"
+          ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 /tmp/appimagetool "$appdir" "$out"
+          chmod +x "$out"
+          (cd dist && sha256sum "goshot-${version}-x86_64.AppImage" > "goshot-${version}-x86_64.AppImage.sha256")
+          ls -lh dist/
+          cat "dist/goshot-${version}-x86_64.AppImage.sha256"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-appimage-x86_64
+          path: |
+            dist/goshot-*-x86_64.AppImage
+            dist/goshot-*-x86_64.AppImage.sha256
+
+      - name: Attach AppImage to GitHub Release
+        if: ${{ inputs.release_tag != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release upload "$TAG" dist/goshot-*-x86_64.AppImage dist/goshot-*-x86_64.AppImage.sha256 --clobber

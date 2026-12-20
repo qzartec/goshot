@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.qzartec.Goshot</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <name>goshot</name>
+  <summary>Wayland-native screenshot editor, offline OCR, Pin window, and MP4 recorder</summary>
+  <developer id="io.github.qzartec">
+    <name>Andrey Filatov</name>
+  </developer>
+  <description>
+    <p>
+      goshot is an open-source, Wayland-native screenshot annotation editor, floating Pin window,
+      offline Tesseract OCR reader, QR/barcode decoder, window capture gallery, and PipeWire MP4
+      screen recorder for Linux written in Go.
+    </p>
+    <ul>
+      <li>Direct XDG Desktop Portal capture with hardware-scaled Wayland overlay (no XWayland or shell extensions required)</li>
+      <li>11 annotation and redaction tools, 100-step undo/redo, 84-swatch HEX/RGB/CMYK palette editor, and 9x9 magnifying eyedropper</li>
+      <li>100% offline local Tesseract 5.5.4 + Leptonica 1.87.0 OCR with 123 downloadable SHA-256-verified tessdata_fast language models</li>
+      <li>Built-in local QR code and barcode decoder</li>
+      <li>Floating frameless Pin windows with edge resize handles, 90-degree rotation, opacity controls, and 5-item history dock</li>
+      <li>PipeWire + GStreamer H.264/AAC MP4 screen, region, and window recording with Pause/Resume/Stop controls</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.qzartec.Goshot.desktop</launchable>
+  <url type="homepage">https://github.com/qzartec/goshot</url>
+  <url type="bugtracker">https://github.com/qzartec/goshot/issues</url>
+  <url type="vcs-browser">https://github.com/qzartec/goshot</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Fullscreen Wayland annotation editor with toolbar and color palette</caption>
+      <image>https://raw.githubusercontent.com/qzartec/goshot/main/docs/images/editor-overview.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Interactive offline OCR recognized text preview</caption>
+      <image>https://raw.githubusercontent.com/qzartec/goshot/main/docs/images/ocr-preview.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Floating Pin window with 5-item history dock and context menu</caption>
+      <image>https://raw.githubusercontent.com/qzartec/goshot/main/docs/images/pin-window.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Multi-monitor thumbnail picker for mixed-scale Wayland displays</caption>
+      <image>https://raw.githubusercontent.com/qzartec/goshot/main/docs/images/monitor-picker.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1" />
+  <categories>
+    <category>Graphics</category>
+    <category>Utility</category>
+  </categories>
+  <releases>
+    <release version="1.3.0" date="2026-12-20">
+      <url type="details">https://github.com/qzartec/goshot/releases/tag/v1.3.0</url>
+      <description>
+        <p>Adds multi-channel Linux packaging and automated release workflows: AppStream metainfo, GitHub Actions CI, Debian/Ubuntu .deb and universal Linux AppImage builds, Nix Flake support, Homebrew tap formula, Fedora COPR spec, and Arch AUR PKGBUILD.</p>
+      </description>
+    </release>
+    <release version="1.2.217" date="2026-12-08">
+      <url type="details">https://github.com/qzartec/goshot/releases/tag/v1.2.217</url>
+      <description>
+        <p>Adds GStreamer codec Recommends, updated documentation with authentic interface screenshots, and refined packaging metadata.</p>
+      </description>
+    </release>
+  </releases>
+</component>

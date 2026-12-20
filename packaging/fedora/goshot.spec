@@ -3,7 +3,7 @@
 %global __requires_exclude ^(libtesseract\.so.*|libleptonica\.so.*)$
 
 Name:           goshot
-Version:        %{?goshot_version}%{!?goshot_version:1.2.217}
+Version:        %{?goshot_version}%{!?goshot_version:1.3.0}
 Release:        1%{?dist}
 Summary:        Wayland-native screenshot editor, offline OCR, Pin window, and MP4 recorder
 License:        Apache-2.0
@@ -46,6 +46,9 @@ ln -s ../libexec/goshot/goshot %{buildroot}%{_bindir}/goshot
 install -d -m 0755 %{buildroot}%{_datadir}/applications
 install -m 0644 goshot.desktop %{buildroot}%{_datadir}/applications/goshot.desktop
 
+install -d -m 0755 %{buildroot}%{_metainfodir}
+install -m 0644 io.github.qzartec.Goshot.metainfo.xml %{buildroot}%{_metainfodir}/io.github.qzartec.Goshot.metainfo.xml
+
 install -d -m 0755 %{buildroot}%{_datadir}/icons/hicolor/128x128/apps
 install -m 0644 goshot.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/goshot.png
 
@@ -59,9 +62,13 @@ install -m 0644 goshot.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/go
 %{_libexecdir}/goshot/lib/libtesseract.so*
 %{_libexecdir}/goshot/lib/libleptonica.so*
 %{_datadir}/applications/goshot.desktop
+%{_metainfodir}/io.github.qzartec.Goshot.metainfo.xml
 %{_datadir}/icons/hicolor/128x128/apps/goshot.png
 
 %changelog
+* Sun Dec 20 2026 Andrey Filatov <qzartec@users.noreply.github.com> - 1.3.0-1
+- Add AppStream metainfo and expand multi-channel Linux packaging
+
 * Tue Dec 08 2026 Andrey Filatov <qzartec@users.noreply.github.com> - 1.2.217-1
 - Add GStreamer codec Recommends and expand package metadata and documentation
 

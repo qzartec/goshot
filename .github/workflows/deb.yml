@@ -1,0 +1,129 @@
+name: Build Linux DEB Package
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Optional GitHub release tag to attach the .deb package to (e.g. v1.3.0)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  deb:
+    name: Build Debian/Ubuntu Package (amd64)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            git cmake make pkg-config gcc g++ zlib1g-dev python3 \
+            desktop-file-utils appstream
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Cache native Tesseract and Leptonica build
+        id: cache-tesseract
+        uses: actions/cache@v4
+        with:
+          path: tesseract/install
+          key: tesseract-${{ runner.os }}-${{ hashFiles('tesseract/sources.lock.json') }}
+
+      - name: Build pinned Tesseract and Leptonica
+        if: steps.cache-tesseract.outputs.cache-hit != 'true'
+        run: bash scripts/build-tesseract.sh --jobs="$(nproc)"
+
+      - name: Build goshot
+        run: bash scripts/build-goshot.sh
+
+      - name: Assemble and build .deb package
+        run: |
+          set -euo pipefail
+          version="$(tr -d '[:space:]' < VERSION)"
+          pkg_root="$PWD/dist/deb-root"
+          rm -rf "$pkg_root" dist/*.deb dist/*.deb.sha256
+          mkdir -p "$pkg_root/DEBIAN" \
+                   "$pkg_root/usr/bin" \
+                   "$pkg_root/usr/lib/goshot/lib" \
+                   "$pkg_root/usr/share/applications" \
+                   "$pkg_root/usr/share/icons/hicolor/128x128/apps" \
+                   "$pkg_root/usr/share/metainfo" \
+                   "$pkg_root/usr/share/doc/goshot"
+
+          install -m 0755 goshot "$pkg_root/usr/lib/goshot/goshot"
+          cp -a lib/libtesseract.so* lib/libleptonica.so* "$pkg_root/usr/lib/goshot/lib/"
+          ln -s ../lib/goshot/goshot "$pkg_root/usr/bin/goshot"
+
+          install -m 0644 packaging/fedora/goshot.desktop "$pkg_root/usr/share/applications/goshot.desktop"
+          desktop-file-validate "$pkg_root/usr/share/applications/goshot.desktop"
+
+          install -m 0644 assets/icons/launcher.png "$pkg_root/usr/share/icons/hicolor/128x128/apps/goshot.png"
+          install -m 0644 packaging/linux/io.github.qzartec.Goshot.metainfo.xml "$pkg_root/usr/share/metainfo/io.github.qzartec.Goshot.metainfo.xml"
+          install -m 0644 LICENSE NOTICE THIRD_PARTY_LICENSES.md README.md CHANGELOG.md "$pkg_root/usr/share/doc/goshot/"
+
+          installed_size=$(du -sk "$pkg_root/usr" | awk '{print $1}')
+
+          cat > "$pkg_root/DEBIAN/control" <<EOF
+          Package: goshot
+          Version: ${version}
+          Section: graphics
+          Priority: optional
+          Architecture: amd64
+          Installed-Size: ${installed_size}
+          Maintainer: Andrey Filatov <qzartec@users.noreply.github.com>
+          Homepage: https://github.com/qzartec/goshot
+          Depends: libc6 (>= 2.35), libstdc++6, zlib1g, libxkbcommon0, wl-clipboard, zenity, python3-gi, gir1.2-gtk-3.0, gstreamer1.0-tools, gstreamer1.0-pipewire, fontconfig, pulseaudio-utils
+          Recommends: gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-plugins-ugly
+          Description: Wayland-native screenshot editor, offline OCR, Pin window, and MP4 recorder
+           goshot is a Wayland-native screenshot annotation editor, floating Pin window,
+           offline Tesseract OCR reader, QR/barcode decoder, and PipeWire MP4 screen
+           recorder for Linux desktops. It captures monitors and windows via the XDG
+           Desktop Portal without XWayland or shell extensions, bundles pinned Tesseract
+           and Leptonica shared libraries for 100% local OCR, and records H.264/AAC MP4
+           video via PipeWire and GStreamer.
+          EOF
+
+          cat > "$pkg_root/DEBIAN/postinst" <<'EOF'
+          #!/bin/sh
+          set -e
+          if command -v update-desktop-database >/dev/null 2>&1; then
+            update-desktop-database -q /usr/share/applications || true
+          fi
+          if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+            gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
+          fi
+          EOF
+          chmod 0755 "$pkg_root/DEBIAN/postinst"
+          cp "$pkg_root/DEBIAN/postinst" "$pkg_root/DEBIAN/postrm"
+          chmod 0755 "$pkg_root/DEBIAN/postrm"
+
+          out="dist/goshot_${version}_amd64.deb"
+          dpkg-deb --build --root-owner-group "$pkg_root" "$out"
+          dpkg-deb --info "$out"
+          dpkg-deb --contents "$out"
+
+          (cd dist && sha256sum "goshot_${version}_amd64.deb" > "goshot_${version}_amd64.deb.sha256")
+          ls -lh dist/
+          cat "dist/goshot_${version}_amd64.deb.sha256"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-deb-amd64
+          path: |
+            dist/goshot_*_amd64.deb
+            dist/goshot_*_amd64.deb.sha256
+
+      - name: Attach DEB package to GitHub Release
+        if: ${{ inputs.release_tag != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release upload "$TAG" dist/goshot_*_amd64.deb dist/goshot_*_amd64.deb.sha256 --clobber
