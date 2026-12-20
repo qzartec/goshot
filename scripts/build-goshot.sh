@@ -169,11 +169,11 @@ ls -l lib
 echo "== runtime check without LD_LIBRARY_PATH =="
 out="$(env -u LD_LIBRARY_PATH ldd ./goshot | grep -E 'libtesseract|leptonica')"
 printf '%s\n' "$out"
-if ! grep -q "$ROOT/lib/libtesseract" <<<"$out"; then
+if ! grep -Eq "$ROOT(/[.])?/lib/libtesseract" <<<"$out"; then
   echo "error: goshot does not load libtesseract from $ROOT/lib" >&2
   exit 3
 fi
-if ! grep -q "$ROOT/lib/libleptonica" <<<"$out"; then
+if ! grep -Eq "$ROOT(/[.])?/lib/libleptonica" <<<"$out"; then
   echo "error: goshot does not load libleptonica from $ROOT/lib" >&2
   exit 3
 fi
