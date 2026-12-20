@@ -56,6 +56,7 @@
             "$out/share/icons/hicolor/128x128/apps/goshot.png"
           install -Dm0644 ${./LICENSE} "$out/share/licenses/goshot/LICENSE"
           install -Dm0644 ${./NOTICE} "$out/share/licenses/goshot/NOTICE"
+          install -Dm0644 ${./THIRD_PARTY_LICENSES.md} "$out/share/licenses/goshot/THIRD_PARTY_LICENSES.md"
         '';
 
         meta = with lib; {

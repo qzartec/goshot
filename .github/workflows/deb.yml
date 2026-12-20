@@ -68,6 +68,28 @@ jobs:
           install -m 0644 packaging/linux/io.github.qzartec.Goshot.metainfo.xml "$pkg_root/usr/share/metainfo/io.github.qzartec.Goshot.metainfo.xml"
           install -m 0644 LICENSE NOTICE THIRD_PARTY_LICENSES.md README.md CHANGELOG.md "$pkg_root/usr/share/doc/goshot/"
 
+          cat > "$pkg_root/usr/share/doc/goshot/copyright" <<'EOF'
+          Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+          Upstream-Name: goshot
+          Upstream-Contact: Andrey Filatov <qzartec@users.noreply.github.com>
+          Source: https://github.com/qzartec/goshot
+
+          Files: *
+          Copyright: 2026 Andrey Filatov (Qzartec)
+          License: Apache-2.0
+           Licensed under the Apache License, Version 2.0 (the "License");
+           you may not use this file except in compliance with the License.
+           You may obtain a copy of the License at
+           .
+               https://www.apache.org/licenses/LICENSE-2.0
+           .
+           On Debian systems, the complete text of the Apache License Version 2.0
+           can be found in `/usr/share/common-licenses/Apache-2.0`, as well as in
+           `/usr/share/doc/goshot/LICENSE`. Project attributions and third-party
+           component notices are provided in `/usr/share/doc/goshot/NOTICE` and
+           `/usr/share/doc/goshot/THIRD_PARTY_LICENSES.md`.
+          EOF
+
           installed_size=$(du -sk "$pkg_root/usr" | awk '{print $1}')
 
           cat > "$pkg_root/DEBIAN/control" <<EOF
@@ -80,7 +102,7 @@ jobs:
           Maintainer: Andrey Filatov <qzartec@users.noreply.github.com>
           Homepage: https://github.com/qzartec/goshot
           Depends: libc6 (>= 2.35), libstdc++6, zlib1g, libxkbcommon0, wl-clipboard, zenity, python3-gi, gir1.2-gtk-3.0, gstreamer1.0-tools, gstreamer1.0-pipewire, fontconfig, pulseaudio-utils
-          Recommends: gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-plugins-ugly
+          Recommends: gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad
           Description: Wayland-native screenshot editor, offline OCR, Pin window, and MP4 recorder
            goshot is a Wayland-native screenshot annotation editor, floating Pin window,
            offline Tesseract OCR reader, QR/barcode decoder, and PipeWire MP4 screen
